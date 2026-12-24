@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b20">
+<title>Góc Nhỏ Mùa Đông | ECO SMP</title>
+<style>
+:root{
+  --bg:#090711;--panel:#171127;--purple:#9d58ff;--pink:#ed8cff;--ice:#c8eaff;
+  --text:#f8f3ff;--muted:#bcb2d1;
+  --dc-bg:#111218;--dc-card:#1a1b24;--dc-card-2:#232430;--dc-border:#ffffff1a;
+  --dc-online:#23a55a;--dc-blurple:#5865f2;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at 50% 0%,#2a1450 0%,#100b20 42%,#080711 100%);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  min-height:100vh;overflow-x:hidden
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;
+  background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#c69aff 1px,transparent 1.5px);
+  background-size:75px 75px,113px 113px;background-position:0 0,35px 40px;
+  animation:snow 24s linear infinite;z-index:0
+}
+@keyframes snow{to{background-position:0 500px,35px 540px}}
+
+.wrap{width:min(100%,980px);margin:auto;padding:0 18px 96px;position:relative;z-index:1}
+
+/* ===== NAV FIX CHỐNG RUNG LẮC ===== */
+.nav-shell{
+  position:sticky;top:0;z-index:20;
+  padding:12px 0;
+  will-change:transform;
+}
+.nav{
+  height:64px;
+  border:1px solid #a66cff66;
+  border-radius:20px;
+  background:rgba(19,13,34,.84);
+  backdrop-filter:blur(16px);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;
+  box-shadow:0 8px 35px #0006,inset 0 0 22px #a45aff12;
+  transition:border-color .25s ease,background-color .25s ease,box-shadow .25s ease,border-radius .25s ease;
+  transform:translateZ(0);
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.4px;flex-shrink:0}
+.brand-mark{
+  width:38px;height:38px;border-radius:13px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#a95cff,#5830a0);
+  box-shadow:0 0 18px #a45aff70;
+  font-size:21px;
+  transition:border-radius .25s ease,transform .25s ease
+}
+.brand small{display:block;font-size:10px;color:#c8b4e8;letter-spacing:2px;font-weight:650}
+.nav-links{display:flex;gap:7px;align-items:center;flex-shrink:0}
+.nav-btn{
+  border:1px solid transparent;background:transparent;color:#e9ddff;
+  padding:10px 14px;border-radius:14px;font-weight:700;font-size:14px;cursor:pointer;
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease;
+  display:flex;gap:8px;align-items:center;white-space:nowrap
+}
+.nav-btn:hover,.nav-btn.active{
+  background:#9b59ff22;border-color:#b77aff66;box-shadow:0 0 18px #a45aff25;color:#fff
+}
+.nav-btn .ico{font-size:17px;line-height:1}
+
+/* Khi cuộn xuống: chỉ đổi màu, bo góc và shadow (không đổi padding/height) */
+.nav-shell.compact .nav{
+  border-radius:30px;
+  background:rgba(24,16,42,.95);
+  border-color:#c692ff88;
+  box-shadow:0 12px 36px #000a,0 0 24px #a45aff30
+}
+.nav-shell.compact .brand-mark{border-radius:50%;transform:scale(.92)}
+.nav-shell.compact .nav-btn{border-radius:22px}
+
+/* ===== HERO ===== */
+.hero{
+  margin-top:8px;position:relative;overflow:hidden;border-radius:28px;
+  border:1px solid #b77aff70;box-shadow:0 18px 60px #0008,0 0 35px #8745d933;background:#161027
+}
+.hero-art{
+  height:clamp(220px,38vw,340px);position:relative;
+  background:linear-gradient(135deg,#2d1756 0%,#161027 60%,#0c172b 100%);
+  display:grid;place-items:center;text-align:center;padding:24px
+}
+.hero-art::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(0deg,#120d22 0%,transparent 48%);
+  pointer-events:none
+}
+.hero-content{position:relative;z-index:1;max-width:680px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;
+  background:#9d58ff2a;border:1px solid #c692ff66;color:#f3e5ff;margin-bottom:14px
+}
+.hero h1{margin:0;font-size:clamp(28px,5vw,44px);line-height:1.15;letter-spacing:-.5px}
+.hero p{margin:12px auto 0;color:var(--muted);font-size:15px;line-height:1.6}
+
+/* ===== SECTION CARDS ===== */
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:16px;margin-top:20px
+}
+.card{
+  background:rgba(23,17,39,.78);border:1px solid #a66cff44;border-radius:22px;
+  padding:20px;backdrop-filter:blur(10px);
+  box-shadow:0 10px 30px #0005
+}
+.card h3{margin:0 0 8px;font-size:18px;color:#fff}
+.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+
+/* ===== NÚT TRÒN GÓC DƯỚI PHẢI (ẢNH 1) ===== */
+.fab-profile{
+  position:fixed;right:20px;bottom:20px;z-index:40;
+  width:62px;height:62px;border-radius:50%;padding:0;
+  border:2px solid #c692ffaa;
+  background:#161027;cursor:pointer;overflow:hidden;
+  box-shadow:0 10px 28px #0009,0 0 22px #9d58ff66;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease
+}
+.fab-profile img{width:100%;height:100%;object-fit:cover;display:block}
+.fab-profile:hover{
+  transform:translateY(-3px) scale(1.06);
+  border-color:#ed8cff;
+  box-shadow:0 14px 34px #000b,0 0 28px #ed8cff88
+}
+.fab-profile:active{transform:scale(.96)}
+
+/* ===== MODAL HỒ SƠ DISCORD TỰ CHẾ ===== */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:100;
+  background:rgba(6,4,12,.76);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;padding:18px;
+  opacity:0;pointer-events:none;transition:opacity .22s ease
+}
+.modal-backdrop.open{opacity:1;pointer-events:auto}
+
+.dc-modal{
+  width:min(100%,410px);border-radius:22px;overflow:hidden;
+  background:var(--dc-bg);border:1px solid var(--dc-border);
+  box-shadow:0 24px 70px #000c,0 0 36px #9d58ff33;
+  transform:translateY(14px) scale(.97);
+  transition:transform .24s ease;
+  position:relative
+}
+.modal-backdrop.open .dc-modal{transform:translateY(0) scale(1)}
+
+.dc-close{
+  position:absolute;top:12px;right:12px;z-index:5;
+  width:32px;height:32px;border-radius:50%;
+  border:1px solid #ffffff2a;background:rgba(0,0,0,.55);color:#fff;
+  cursor:pointer;font-size:16px;display:grid;place-items:center
+}
+.dc-close:hover{background:rgba(255,255,255,.2)}
+
+.dc-banner{
+  height:112px;
+  background:
+    radial-gradient(circle at 20% 20%,#ed8cff66 0%,transparent 48%),
+    radial-gradient(circle at 85% 35%,#9d58ff88 0%,transparent 52%),
+    linear-gradient(135deg,#2a1650,#161a38)
+}
+.dc-body{padding:0 18px 18px;position:relative}
+.dc-avatar-wrap{
+  position:relative;width:86px;height:86px;margin-top:-44px;margin-bottom:10px
+}
+.dc-avatar{
+  width:86px;height:86px;border-radius:50%;object-fit:cover;
+  border:6px solid var(--dc-bg);background:#1f202a;display:block
+}
+.dc-status{
+  position:absolute;right:4px;bottom:4px;
+  width:20px;height:20px;border-radius:50%;
+  background:var(--dc-online);border:4px solid var(--dc-bg)
+}
+.dc-name-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dc-name{font-size:21px;font-weight:800;margin:0;color:#fff}
+.dc-tag{font-size:13px;color:var(--muted);margin:2px 0 0}
+.dc-badges{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.dc-badge{
+  font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;
+  background:var(--dc-card-2);border:1px solid var(--dc-border);color:#e9ddff
+}
+
+.dc-panel{
+  margin-top:14px;background:var(--dc-card);border:1px solid var(--dc-border);
+  border-radius:14px;padding:12px 14px
+}
+.dc-panel-title{
+  font-size:11px;text-transform:uppercase;letter-spacing:1px;
+  font-weight:800;color:#a99fc2;margin:0 0 6px
+}
+.dc-panel p{margin:0;font-size:13.5px;color:#ede7ff;line-height:1.55}
+
+.dc-memory{
+  display:flex;align-items:center;gap:12px;margin-top:8px
+}
+.dc-memory img{
+  width:56px;height:56px;border-radius:10px;object-fit:cover;
+  border:1px solid var(--dc-border);flex-shrink:0
+}
+.dc-memory-info{font-size:13px;color:#e5ddf7}
+.dc-memory-info small{display:block;color:var(--muted);margin-top:2px;font-size:12px}
+
+.dc-actions{display:flex;gap:8px;margin-top:14px}
+.dc-btn{
+  flex:1;padding:10px 12px;border-radius:12px;border:none;cursor:pointer;
+  font-weight:700;font-size:13px;color:#fff;transition:opacity .2s ease
+}
+.dc-btn.primary{background:var(--dc-blurple)}
+.dc-btn.secondary{background:var(--dc-card-2);border:1px solid var(--dc-border)}
+.dc-btn:hover{opacity:.9}
+
+@media (max-width:600px){
+  .nav-btn .lbl{display:none}
+  .nav-btn{padding:10px 11px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="nav-shell" id="navShell">
+    <nav class="nav">
+      <div class="brand">
+        <div class="brand-mark">❄</div>
+        <div>
+          Góc Nhỏ Mùa Đông
+          <small>ECO SMP</small>
+        </div>
+      </div>
+      <div class="nav-links">
+        <button class="nav-btn active" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+          <span class="ico">🏠</span><span class="lbl">Trang chủ</span>
+        </button>
+        <button class="nav-btn" type="button" onclick="openProfile()">
+          <span class="ico">👤</span><span class="lbl">Profile</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <section class="hero">
+    <div class="hero-art">
+      <div class="hero-content">
+        <div class="hero-badge">❄ Chào mừng đến với Góc Nhỏ Mùa Đông</div>
+        <h1>Không gian ấm áp giữa trời tuyết rơi</h1>
+        <p>Thanh điều hướng đã được khóa kích thước cố định để cuộn mượt không còn rung lắc. Bấm nút tròn góc dưới bên phải hoặc nút Profile để mở thẻ hồ sơ Discord.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h3>❄️ Mượt mà hơn khi cuộn</h3>
+      <p>Áp dụng hysteresis cho trạng thái cuộn nên thanh điều hướng không bị giật qua lại khi đứng ngay ngưỡng scroll.</p>
+    </div>
+    <div class="card">
+      <h3>🎮 Hồ sơ Discord tự chế</h3>
+      <p>Tích hợp banner nền tím mùa đông, avatar tròn kèm chấm trạng thái, huy hiệu, bio, ảnh kỷ niệm và nút sao chép nhanh.</p>
+    </div>
+    <div class="card">
+      <h3>💜 Dễ thay ảnh</h3>
+      <p>Chỉ cần đặt 3 file ảnh <b>anh1.webp</b>, <b>anh2.webp</b>, <b>anh3.webp</b> cùng thư mục với file HTML này là hiển thị đầy đủ.</p>
+    </div>
+  </section>
+</div>
+
+<!-- Nút tròn góc dưới bên phải dùng Ảnh 1 -->
+<button class="fab-profile" type="button" aria-label="Mở hồ sơ Discord" onclick="openProfile()">
+  <img src="anh1.webp" alt="Profile">
+</button>
+
+<!-- Modal hồ sơ Discord -->
+<div class="modal-backdrop" id="profileModal" onclick="if(event.target===this) closeProfile()">
+  <div class="dc-modal" role="dialog" aria-modal="true" aria-labelledby="dcName">
+    <button class="dc-close" type="button" aria-label="Đóng" onclick="closeProfile()">✕</button>
+    <div class="dc-banner"></div>
+    <div class="dc-body">
+      <div class="dc-avatar-wrap">
+        <!-- Avatar chính dùng Ảnh 3 -->
+        <img class="dc-avatar" src="anh3.webp" alt="Avatar">
+        <span class="dc-status" title="Đang trực tuyến"></span>
+      </div>
+
+      <div class="dc-name-row">
+        <div>
+          <h2 class="dc-name" id="dcName">Góc Nhỏ Mùa Đông</h2>
+          <div class="dc-tag" id="dcTag">@ecosmp_winter</div>
+        </div>
+      </div>
+
+      <div class="dc-badges">
+        <span class="dc-badge">❄️ ECO SMP</span>
+        <span class="dc-badge">✨ Winter Vibe</span>
+        <span class="dc-badge">🟢 Online</span>
+      </div>
+
+      <div class="dc-panel">
+        <div class="dc-panel-title">Giới thiệu</div>
+        <p>Chào mừng bạn ghé thăm góc nhỏ mùa đông. Mình thích sự yên tĩnh, tuyết rơi và những buổi tối chill cùng bạn bè trên ECO SMP.</p>
+      </div>
+
+      <div class="dc-panel">
+        <div class="dc-panel-title">Ảnh kỷ niệm</div>
+        <div class="dc-memory">
+          <!-- Ảnh kỷ niệm dùng Ảnh 2 -->
+          <img src="anh2.webp" alt="Kỷ niệm mùa đông">
+          <div class="dc-memory-info">
+            <strong>Kỷ niệm mùa đông</strong>
+            <small>Đang lưu giữ trong hồ sơ</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="dc-actions">
+        <button class="dc-btn primary" type="button" id="copyBtn" onclick="copyTag()">Sao chép ID Discord</button>
+        <button class="dc-btn secondary" type="button" onclick="closeProfile()">Đóng</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== FIX RUNG LẮC NAV KHI CUỘN (Hysteresis) =====
+const navShell = document.getElementById('navShell');
+const ENTER_COMPACT = 90;
+const EXIT_COMPACT = 30;
+let isCompact = false;
+let ticking = false;
+
+function updateNav() {
+  const y = window.scrollY;
+  if (!isCompact && y > ENTER_COMPACT) {
+    isCompact = true;
+    navShell.classList.add('compact');
+  } else if (isCompact && y < EXIT_COMPACT) {
+    isCompact = false;
+    navShell.classList.remove('compact');
+  }
+  ticking = false;
+}
+
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    window.requestAnimationFrame(updateNav);
+    ticking = true;
+  }
+}, { passive: true });
+
+// ===== MODAL PROFILE =====
+const modal = document.getElementById('profileModal');
+function openProfile() {
+  modal.classList.add('open');
+}
+function closeProfile() {
+  modal.classList.remove('open');
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeProfile();
+});
+
+// ===== SAO CHÉP ID =====
+function copyTag() {
+  const tag = document.getElementById('dcTag').textContent.trim();
+  const btn = document.getElementById('copyBtn');
+  navigator.clipboard?.writeText(tag).then(() => {
+    btn.textContent = 'Đã sao chép!';
+    setTimeout(() => { btn.textContent = 'Sao chép ID Discord'; }, 1600);
+  });
+}
+</script>
+</body>
+</html>
